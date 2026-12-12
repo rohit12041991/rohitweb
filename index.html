@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rohit Wadgaonkar — Team Lead – Technical Operations | Linux & FinTech</title>
+  <meta name="description" content="Rohit Yashwant Wadgaonkar — Technical Operations professional with 10+ years of experience across FinTech, IT, telecom and technical support, specializing in Linux administration, production operations and application support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261212-rw1" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">~/</span>
+        <span>rohitw.publicvm.com</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#summary" class="nav-link" data-section="summary">Summary</a>
+        <a href="#architecture" class="nav-link" data-section="architecture">Stack</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+          <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#playbook" class="nav-link" data-section="playbook">Playbook</a>
+        <a href="#credentials" class="nav-link" data-section="credentials">Credentials</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="cmdOpenBtn" title="Open Quick Command Palette (Ctrl+K)" aria-label="Open Quick Command Palette">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="cmd-btn-label">Menu</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="printBtn" title="Print or save CV as PDF" aria-label="Print or save CV as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="print-label">Resume</span>
+        </button>
+
+        <div class="palette-wrap">
+          <button type="button" class="icon-btn" id="paletteBtn" title="Choose colour palette" aria-label="Choose colour palette" aria-haspopup="true" aria-expanded="false" aria-controls="palettePop">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r="1.2"></circle><circle cx="17.5" cy="10.5" r="1.2"></circle><circle cx="8.5" cy="7.5" r="1.2"></circle><circle cx="6.5" cy="12.5" r="1.2"></circle>
+              <path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c3 0 5-2 5-5C22 5.6 17.5 2 12 2z"></path>
+            </svg>
+            <span class="print-label">Colours</span>
+          </button>
+          <div class="palette-pop" id="palettePop" role="group" aria-label="Colour palettes">
+            <p class="palette-pop-title">Colour palette</p>
+            <div class="palette-list">
+            <button type="button" class="palette-opt" data-palette="sage" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#2b2e2d"></i><i style="background:#383c3b"></i><i style="background:#a8f0a0"></i></span><span>Grey & Green</span><span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-opt" data-palette="slate" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#0f172a"></i><i style="background:#1e293b"></i><i style="background:#60a5fa"></i></span><span>Slate Blue</span><span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-opt" data-palette="amber" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#1c1917"></i><i style="background:#292524"></i><i style="background:#fbbf24"></i></span><span>Warm Amber</span><span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-opt" data-palette="violet" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#1a1626"></i><i style="background:#272037"></i><i style="background:#a78bfa"></i></span><span>Soft Violet</span><span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-opt" data-palette="ocean" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#0b1f24"></i><i style="background:#12313a"></i><i style="background:#2dd4bf"></i></span><span>Ocean Teal</span><span class="palette-check" aria-hidden="true">✓</span></button>
+            </div>
+            <p class="palette-note">Works with the light / dark toggle. Your choice is remembered.</p>
+          </div>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <svg id="sunIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Down Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-links">
+        <a href="#summary" class="mobile-drawer-link" data-section="summary"><span>01. Summary</span><span>→</span></a>
+        <a href="#architecture" class="mobile-drawer-link" data-section="architecture"><span>02. Stack</span><span>→</span></a>
+        <a href="#experience" class="mobile-drawer-link" data-section="experience"><span>03. Career</span><span>→</span></a>
+        <a href="#projects" class="mobile-drawer-link" data-section="projects"><span>04. Projects</span><span>→</span></a>
+        <a href="#playbook" class="mobile-drawer-link" data-section="playbook"><span>04. Playbook</span><span>→</span></a>
+        <a href="#credentials" class="mobile-drawer-link" data-section="credentials"><span>05. Certs</span><span>→</span></a>
+        <a href="#contact" class="mobile-drawer-link" data-section="contact"><span>06. Contact</span><span>→</span></a>
+      </div>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn-secondary" id="drawerPrintBtn">Save CV / Print</button>
+        <a href="https://www.linkedin.com/in/rohit-wadgaonkar" target="_blank" rel="noopener noreferrer" class="btn-primary" data-close-drawer>LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero + Interactive Ops Console -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div>
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Technical Operations · Linux · FinTech · India</span>
+              <span class="ist-clock" id="istClock">IST --:--:--</span>
+            </div>
+
+            <h1 class="hero-name">Rohit Wadgaonkar</h1>
+            <div class="hero-role">Team Lead – Technical Operations | Linux & FinTech</div>
+
+            <p class="hero-tagline">
+              10+ years across technical operations, Linux administration and customer-facing support. Focused on dependable production systems, practical troubleshooting, clear communication and accountable execution.
+            </p>
+
+            <div class="focus-switcher" role="group" aria-label="Interactive Operational Focus">
+              <button type="button" class="focus-chip active" data-focus="availability" aria-pressed="true">High Availability</button>
+              <button type="button" class="focus-chip" data-focus="diagnostics" aria-pressed="false">Root Cause Diagnostics</button>
+              <button type="button" class="focus-chip" data-focus="streaming" aria-pressed="false">Redis &amp; Kafka</button>
+              <button type="button" class="focus-chip" data-focus="releases" aria-pressed="false">Release Lifecycle</button>
+            </div>
+
+            <div class="focus-blurb" id="focusBlurb" aria-live="polite">
+              Focused on high-availability Linux production environments for business-critical financial and trading platforms, minimizing service disruption.
+            </div>
+
+            <div class="cta-row">
+              <a href="https://www.linkedin.com/in/rohit-wadgaonkar" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <span>LinkedIn Profile</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+
+              <button type="button" class="btn-secondary" data-copy="rhtwadgaonkar@gmail.com" data-copy-msg="Email copied to clipboard">
+                <span>Copy Email</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+
+              <a href="#architecture" class="btn-secondary">Explore Stack ↓</a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-val">10+ Years</span>
+                <span class="stat-label">Professional Experience</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val">4 Industries</span>
+                <span class="stat-label">Telecom · Maintenance · IT · FinTech · Support</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val">Linux + Cloud</span>
+                <span class="stat-label">Operations & Support</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Production Ops Terminal -->
+          <div class="terminal-card" id="opsConsole" aria-label="Interactive Production Operations Console">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="terminal-title">rohit@prod-ops: ~/portfolio</span>
+              <span class="terminal-badge">Interactive Demo</span>
+            </div>
+
+            <div class="terminal-presets" aria-label="Quick terminal commands">
+              <button type="button" class="cmd-chip primary-chip" data-cmd="diagnose">diagnose</button>
+              <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+              <button type="button" class="cmd-chip" data-cmd="stack">stack</button>
+              <button type="button" class="cmd-chip" data-cmd="experience">experience</button>
+              <button type="button" class="cmd-chip" data-cmd="cert">cert</button>
+              <button type="button" class="cmd-chip" data-cmd="contact">contact</button>
+              <button type="button" class="cmd-chip" data-cmd="help">help</button>
+              <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+            </div>
+
+            <div class="terminal-body" id="terminalBody" aria-live="polite">
+              <div class="term-line"><span class="term-prompt">rohit@prod-ops:~$</span> <span class="term-cmd">whoami</span></div>
+              <div class="term-line"><span class="term-ok">Rohit Wadgaonkar</span> — Team Lead, Technical Operations | Capital Markets</div>
+              <div class="term-line term-muted">Stack: Linux · Redis · Apache Kafka · Nginx · AWS Operations</div>
+              <div class="term-line term-muted">Tip: Tap any command chip above or type "diagnose" / "help" below.</div>
+            </div>
+
+            <div class="terminal-input-row">
+              <span class="term-prompt" aria-hidden="true">$</span>
+              <input
+                type="text"
+                class="terminal-input"
+                id="terminalInput"
+                placeholder="Type a command (help, diagnose, stack, theme light)..."
+                aria-label="Terminal command input"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+              <button type="button" class="terminal-run-btn" id="terminalRunBtn">Run</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // Summary -->
+    <section id="summary" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">01 // Professional Summary</div>
+            <h2 class="section-title">Technical Operations. Practical Problem Solving.</h2>
+          </div>
+          <p class="section-subtitle">A dependable operations professional with a broad technical foundation and a strong customer-first approach.</p>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-copy">
+            <p>
+              Technical Operations professional with over 10 years of post-engineering experience across telecom, maintenance, IT and FinTech environments. Experienced in Linux server administration, production application support, infrastructure troubleshooting and customer-facing technical support.
+            </p>
+            <p>
+              At Rupeeseed Technologies Ventures, the role covers technical operations for production financial and trading applications, including system health, Linux administration, database coordination, performance monitoring, incident resolution and release support. Comfortable working across teams and coordinating with clients to resolve production issues within agreed SLAs.
+            </p>
+            <p>
+              Known for being analytical, collaborative, energetic and inquisitive, with a strong commitment to assigned responsibilities. A continuous learner who values clear communication, punctuality and seeing issues through to resolution.
+            </p>
+          </div>
+          <div class="pillars-card">
+            <div class="pillar-row">
+              <span class="pillar-icon">10+</span>
+              <div>
+                <h3 class="pillar-title">Broad Experience</h3>
+                <p class="pillar-desc">More than a decade across technical support, Linux operations, IT and financial technology.</p>
+              </div>
+            </div>
+            <div class="pillar-row">
+              <span class="pillar-icon">OPS</span>
+              <div>
+                <h3 class="pillar-title">Production Ownership</h3>
+                <p class="pillar-desc">Incident handling, system monitoring, maintenance, deployments and end-to-end issue resolution.</p>
+              </div>
+            </div>
+            <div class="pillar-row">
+              <span class="pillar-icon">LEARN</span>
+              <div>
+                <h3 class="pillar-title">Continuous Improvement</h3>
+                <p class="pillar-desc">Curious, adaptable and committed to learning new technologies and improving day-to-day processes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // Interactive Production Architecture & Filterable Stack -->
+    <section id="architecture" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">02 // Interactive Stack Explorer</div>
+            <h2 class="section-title">Production Architecture &amp; Technical Focus</h2>
+          </div>
+          <p class="section-subtitle">Select any layer in the pipeline to inspect responsibilities and diagnostic checks.</p>
+        </div>
+
+        <div class="arch-pipeline" role="group" aria-label="Production architecture layers">
+          <button type="button" class="arch-node active" data-node="nginx" aria-pressed="true">
+            <div class="arch-step"><span>01 // EDGE</span><span>→</span></div>
+            <h3 class="arch-name">Nginx</h3>
+            <p class="arch-role">Reverse proxy, routing &amp; ingress health</p>
+          </button>
+
+          <button type="button" class="arch-node" data-node="linux" aria-pressed="false">
+            <div class="arch-step"><span>02 // HOST</span><span>→</span></div>
+            <h3 class="arch-name">Linux Core</h3>
+            <p class="arch-role">Production OS, logs &amp; diagnostics</p>
+          </button>
+
+          <button type="button" class="arch-node" data-node="redis" aria-pressed="false">
+            <div class="arch-step"><span>03 // CACHE</span><span>→</span></div>
+            <h3 class="arch-name">Redis</h3>
+            <p class="arch-role">In-memory state &amp; low-latency cache</p>
+          </button>
+
+          <button type="button" class="arch-node" data-node="kafka" aria-pressed="false">
+            <div class="arch-step"><span>04 // STREAM</span><span>→</span></div>
+            <h3 class="arch-name">Apache Kafka</h3>
+            <p class="arch-role">Real-time event &amp; data pipelines</p>
+          </button>
+
+          <button type="button" class="arch-node" data-node="aws" aria-pressed="false">
+            <div class="arch-step"><span>05 // CLOUD</span><span>●</span></div>
+            <h3 class="arch-name">AWS Operations</h3>
+            <p class="arch-role">EC2, VPC, firewalls &amp; CloudWatch</p>
+          </button>
+        </div>
+
+        <div class="arch-inspector" aria-live="polite">
+          <div class="inspector-top">
+            <h3 class="inspector-title" id="inspectorTitle">Nginx — Edge Routing &amp; Reverse Proxy</h3>
+            <span class="inspector-layer" id="inspectorLayer">LAYER 01 // INGRESS</span>
+          </div>
+
+          <div class="inspector-grid">
+            <div>
+              <p class="inspector-desc" id="inspectorDesc">
+                Manages inbound trading and financial application traffic with clean reverse proxying, upstream health checks, TLS termination, and graceful config reloads.
+              </p>
+              <ul class="inspector-list" id="inspectorList">
+                <li>Traffic routing and upstream failover verification during market hours</li>
+                <li>Access/error log correlation for 5xx/4xx latency spikes</li>
+                <li>Zero-downtime configuration validation before production reloads</li>
+              </ul>
+            </div>
+
+            <div class="inspector-cli">
+              <div class="inspector-cli-head">
+                <span>Typical Diagnostic Checks</span>
+                <button type="button" class="copy-mini-btn" id="copyInspectorCmd">Copy</button>
+              </div>
+              <pre style="margin:0;white-space:pre-wrap;word-break:break-word;" id="inspectorCmd">nginx -t
+systemctl status nginx
+tail -n 50 /var/log/nginx/error.log</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <div class="section-header" style="margin-top:34px;">
+          <div>
+            <div class="section-kicker">Technical Skills</div>
+            <h2 class="section-title">Tools &amp; Areas of Experience</h2>
+          </div>
+          <p class="section-subtitle">Hands-on support and administration across Linux hosting, infrastructure and application environments.</p>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-copy">
+            <h3>Linux &amp; Server Administration</h3>
+            <p>Dedicated and managed Linux servers, shared hosting and VPS troubleshooting, core-level issue diagnosis, disk partitioning, LVM, patching, system logs and performance monitoring.</p>
+            <h3>Hosting &amp; Application Support</h3>
+            <p>cPanel, Plesk, WHM, RunCloud, WordPress and Magento basics, website and email troubleshooting, data migration, and remote technical support.</p>
+          </div>
+          <div class="summary-copy">
+            <h3>Cloud, Network &amp; End-User Support</h3>
+            <p>AWS network firewalls, Windows desktop support, phone, chat, email and remote support, customer issue ownership and technical coordination.</p>
+            <h3>Production &amp; Database Operations</h3>
+            <p>Production monitoring, database health and performance checks, query-tuning coordination, release deployments, incident analysis, documentation and process improvement.</p>
+          </div>
+        </div>
+        <div class="role-tags" style="margin-top:22px;">
+          <span class="mini-tag">Linux</span><span class="mini-tag">AWS Operations</span><span class="mini-tag">AWS Network Firewalls</span>
+          <span class="mini-tag">Windows Support</span><span class="mini-tag">cPanel</span>
+          <span class="mini-tag">Plesk</span><span class="mini-tag">WHM</span>
+          <span class="mini-tag">RunCloud</span><span class="mini-tag">VPS</span>
+          <span class="mini-tag">Shared Hosting</span><span class="mini-tag">WordPress</span>
+          <span class="mini-tag">Magento</span><span class="mini-tag">Data Migration</span>
+          <span class="mini-tag">Production Support</span><span class="mini-tag">Troubleshooting</span>
+        </div>
+    </section>
+
+    <!-- 03 // Career History -->
+    <section id="experience" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">03 // Professional Experience</div>
+            <h2 class="section-title">Career History</h2>
+          </div>
+          <p class="section-subtitle">Progressive experience spanning Linux support, infrastructure operations and FinTech production environments.</p>
+        </div>
+        <div class="timeline">
+          <article class="role-item current" data-role-type="current">
+            <div class="role-top">
+              <div class="role-title-group">
+                <h3 class="role-title">Team Lead – Technical Operations</h3>
+                <span class="role-badge">Core Experience</span>
+              </div>
+            </div>
+            <div class="role-meta"><strong>Rupeeseed Technologies Ventures Pvt. Ltd.</strong></div>
+            <ul class="role-bullets">
+              <li>Lead and support technical operations for business-critical financial and trading applications, including production monitoring and 24×7 support for critical systems.</li>
+              <li>Administer Linux environments, perform disk partitioning, LVM management, system patching and security updates, and monitor CPU, memory, load and overall system health.</li>
+              <li>Investigate production incidents through log analysis and system diagnostics; independently analyse, resolve and follow issues through to closure.</li>
+              <li>Coordinate database server health, availability and performance; work with developers on query tuning, data modelling and schema refinement.</li>
+              <li>Support application deployments, scheduled maintenance, release activities and daily BOD/EOD operations for production front-office trading systems.</li>
+              <li>Work with clients, service providers, developers and infrastructure teams to resolve production issues within SLA and implement new products based on business requirements.</li>
+              <li>Improve and automate recurring operational processes, track incidents and document system changes.</li>
+            </ul>
+            <div class="role-footer"><div class="role-tags">
+              <span class="mini-tag">Team Leadership</span><span class="mini-tag">Linux</span><span class="mini-tag">LVM</span>
+              <span class="mini-tag">Production Operations</span><span class="mini-tag">Database Support</span>
+              <span class="mini-tag">Trading Applications</span><span class="mini-tag">Incident Management</span>
+            </div></div>
+          </article>
+
+          <article class="role-item" data-role-type="previous">
+            <div class="role-top"><div class="role-title-group"><h3 class="role-title">Senior System Engineer</h3></div></div>
+            <div class="role-meta"><strong>Armia Systems Pvt. Ltd.</strong></div>
+            <ul class="role-bullets">
+              <li>Provided technical support through email and remote channels, diagnosing and resolving server-side issues.</li>
+              <li>Took ownership of customer-reported issues and coordinated with development teams on product bugs.</li>
+              <li>Managed support for dedicated-server business-plan clients, providing timely updates and follow-up through resolution.</li>
+            </ul>
+            <div class="role-footer"><div class="role-tags"><span class="mini-tag">Linux Servers</span><span class="mini-tag">Dedicated Hosting</span><span class="mini-tag">Remote Support</span><span class="mini-tag">Customer Coordination</span></div></div>
+          </article>
+
+          <article class="role-item" data-role-type="previous">
+            <div class="role-top"><div class="role-title-group"><h3 class="role-title">Technical Support Engineer</h3></div></div>
+            <div class="role-meta"><strong>Quick Heal Technologies Ltd.</strong></div>
+            <ul class="role-bullets">
+              <li>Delivered technical support through voice, email, chat and remote assistance, managing multiple customer cases simultaneously.</li>
+              <li>Diagnosed system and software issues, gathered information from customers, recommended solutions and followed up to confirm resolution.</li>
+              <li>Guided customers on antivirus software, malware-prevention practices, product recommendations and relevant knowledge-base resources.</li>
+            </ul>
+            <div class="role-footer"><div class="role-tags"><span class="mini-tag">Technical Support</span><span class="mini-tag">Antivirus</span><span class="mini-tag">Malware Awareness</span><span class="mini-tag">Customer Service</span></div></div>
+          </article>
+
+          <article class="role-item" data-role-type="previous">
+            <div class="role-top"><div class="role-title-group"><h3 class="role-title">Technical Support Engineer – Linux</h3></div></div>
+            <div class="role-meta"><strong>Sarps Technologies Pvt. Ltd.</strong></div>
+            <ul class="role-bullets">
+              <li>Resolved Linux hosting issues involving Plesk, cPanel and WHM across customer server environments.</li>
+              <li>Troubleshot website, email and basic WordPress issues, supporting customers directly over calls, chat, email and remote sessions.</li>
+            </ul>
+            <div class="role-footer"><div class="role-tags"><span class="mini-tag">Linux Hosting</span><span class="mini-tag">cPanel</span><span class="mini-tag">Plesk</span><span class="mini-tag">WHM</span><span class="mini-tag">WordPress</span></div></div>
+          </article>
+
+          <article class="role-item" data-role-type="previous">
+            <div class="role-top"><div class="role-title-group"><h3 class="role-title">Technical Support Engineer – Linux</h3></div></div>
+            <div class="role-meta"><strong>TechnoKraft Training &amp; Solutions Pvt. Ltd.</strong></div>
+            <ul class="role-bullets">
+              <li>Built hands-on experience troubleshooting shared-hosting and VPS accounts on Linux servers.</li>
+              <li>Resolved Plesk, cPanel, WHM, website, email and basic WordPress issues.</li>
+              <li>Handled direct customer interactions through calls, chat, email and remote support, contributing as a results-oriented team member.</li>
+            </ul>
+            <div class="role-footer"><div class="role-tags"><span class="mini-tag">Linux</span><span class="mini-tag">VPS</span><span class="mini-tag">Shared Hosting</span><span class="mini-tag">Customer Support</span></div></div>
+          </article>
+        </div>
+        <p class="section-subtitle" style="margin-top:18px;">Employment dates have not been displayed because they were not included in the details provided.</p>
+      </div>
+    </section>
+
+    <!-- 04 // Interactive Reliability Playbook -->
+    <section id="playbook" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">04 // Operational Playbook</div>
+            <h2 class="section-title">How I Approach Production Reliability</h2>
+          </div>
+          <p class="section-subtitle">Explore the 4-phase workflow across incident triage, streaming health, and release ops.</p>
+        </div>
+
+        <div class="playbook-shell">
+          <div class="playbook-tabs" role="tablist" aria-label="Operational Playbook Scenarios">
+            <button type="button" class="playbook-tab active" role="tab" aria-selected="true" data-playbook="incident">Incident Triage &amp; RCA</button>
+            <button type="button" class="playbook-tab" role="tab" aria-selected="false" data-playbook="streaming">Kafka &amp; Redis Health</button>
+            <button type="button" class="playbook-tab" role="tab" aria-selected="false" data-playbook="release">Release &amp; Lifecycle Ops</button>
+          </div>
+
+          <div class="playbook-body">
+            <div class="phase-stepper" id="phaseStepper"></div>
+            <div class="phase-detail" id="phaseDetail" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // Credentials & Education -->
+    <section id="credentials" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">05 // Education &amp; Credentials</div>
+            <h2 class="section-title">Academic Background &amp; Certification</h2>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="info-card">
+            <div class="info-sub">EDUCATION</div>
+            <h3>Bachelor of Engineering – Electronics &amp; Telecommunication</h3>
+            <p class="edu-meta">University of Pune · 2013 Batch</p>
+            <p>Completed Bachelor of Engineering in Electronics and Telecommunication.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-sub">CERTIFICATION &amp; TRAINING</div>
+            <h3>cPanel Certified (CPP)</h3>
+            <p>cPanel certification as stated in the supplied profile.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 // Contact & Interactive Composer -->
+    <section id="projects" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">04A // Academic Projects</div>
+            <h2 class="section-title">Projects &amp; Problem-Solving</h2>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="info-card">
+            <div class="info-sub">BE PROJECT · BRAHMA VALLEY COLLEGE OF ENGINEERING</div>
+            <h3>Wireless Surveillance System</h3>
+            <p>Developed a laboratory security concept using RFID-based person authentication, with the objective of improving security while saving time and cost.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-sub">DIPLOMA PROJECT · KKW COLLEGE</div>
+            <h3>Path Follower Robot</h3>
+            <p>Built a robot designed to detect and follow a line using an LED transmitter pair and photodiode receiver pair, with the aim of operating despite environmental variations such as light and noise.</p>
+          </div>
+        </div>
+        <div class="section-header" style="margin-top:34px;">
+          <div><div class="section-kicker">Working Style</div><h2 class="section-title">What I Bring to a Team</h2></div>
+        </div>
+        <div class="role-tags">
+          <span class="mini-tag">Analytical</span><span class="mini-tag">Collaborative</span>
+          <span class="mini-tag">Energetic</span><span class="mini-tag">Inquisitive</span>
+          <span class="mini-tag">Clear Communicator</span><span class="mini-tag">Passionate Learner</span>
+          <span class="mini-tag">Hard Working</span><span class="mini-tag">Punctual</span>
+          <span class="mini-tag">Compassionate</span><span class="mini-tag">Committed to Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">06 // Contact</div>
+            <h2 class="section-title">Get in Touch</h2>
+          </div>
+          <p class="section-subtitle">Reach out directly or draft a quick message to open in your email client.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-grid">
+            <div class="contact-box">
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value"><a href="/cdn-cgi/l/email-protection#15657a677f707e677c667d7b74252522557278747c793b767a78"><span class="__cf_email__" data-cfemail="e4948b968e818f968d978c8a85d4d4d3a48389858d88ca878b89">[email&#160;protected]</span></a></div>
+              </div>
+              <button type="button" class="contact-action-btn" data-copy="rhtwadgaonkar@gmail.com" data-copy-msg="Email copied to clipboard">Copy</button>
+            </div>
+
+            <div class="contact-box">
+              <div>
+                <div class="contact-label">Phone</div>
+                <div class="contact-value"><a href="tel:+919518937921">+91 9518937921</a><br><a href="tel:+919763280991">+91 9763280991</a></div>
+              </div>
+              <button type="button" class="contact-action-btn" data-copy="+91 9518937921 / +91 9763280991" data-copy-msg="Phone number copied">Copy</button>
+            </div>
+
+            <div class="contact-box">
+              <div>
+                <div class="contact-label">LinkedIn</div>
+                <div class="contact-value"><a href="https://www.linkedin.com/in/rohit-wadgaonkar" target="_blank" rel="noopener noreferrer">linkedin.com/in/rohit-wadgaonkar</a></div>
+              </div>
+              <a href="https://www.linkedin.com/in/rohit-wadgaonkar" target="_blank" rel="noopener noreferrer" class="contact-action-btn" style="display:inline-flex;align-items:center;">Open ↗</a>
+            </div>
+
+            <div class="contact-box">
+              <div>
+                <div class="contact-label">Location</div>
+                <div class="contact-value">India</div>
+              </div>
+            </div>
+          </div>
+
+          <form class="composer-card" id="inquiryForm" novalidate>
+            <h3 class="composer-title">Quick Message Composer</h3>
+            <p class="composer-sub">Drafts a formatted email directly to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b3c3dcc1d9d6d8c1dac0dbddd2838384f3d4ded2dadf9dd0dcde">[email&#160;protected]</a>.</p>
+
+            <div class="form-field">
+              <label for="inqName">Your Name</label>
+              <input type="text" id="inqName" class="form-control" placeholder="e.g. Recruiter / Engineering Lead" />
+            </div>
+
+            <div class="form-field">
+              <label for="inqTopic">Topic</label>
+              <select id="inqTopic" class="form-control">
+                <option value="Role / Career Opportunity">Role / Career Opportunity</option>
+                <option value="Capital Markets Production Ops">Capital Markets Production Ops</option>
+                <option value="Technical Networking">Technical Networking</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="inqMessage">Message</label>
+              <textarea id="inqMessage" class="form-control" placeholder="Write a brief note..."></textarea>
+            </div>
+
+            <div class="composer-actions">
+              <button type="submit" class="btn-primary">Open in Email App ↗</button>
+              <button type="button" class="btn-secondary" id="copyInquiryBtn">Copy Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Rohit Wadgaonkar</span>
+      <span>rohitw.publicvm.com · India</span>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Quick-Nav Dock (Mobile Only) -->
+  <nav class="mobile-dock" aria-label="Mobile Quick Navigation">
+    <a href="#top" class="dock-item active" data-section="top">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      <span>Home</span>
+    </a>
+    <a href="#architecture" class="dock-item" data-section="architecture">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"></rect><rect x="2" y="14" width="20" height="7" rx="2"></rect></svg>
+      <span>Stack</span>
+    </a>
+    <a href="#experience" class="dock-item" data-section="experience">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+      <span>Career</span>
+    </a>
+    <a href="#playbook" class="dock-item" data-section="playbook">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+      <span>Playbook</span>
+    </a>
+    <a href="#projects" class="dock-item" data-section="projects"><span>Projects</span></a>
+    <a href="#contact" class="dock-item" data-section="contact">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- Command Palette Modal -->
+  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
+    <div class="cmd-dialog">
+      <div class="cmd-search-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" class="cmd-search-input" id="cmdSearchInput" placeholder="Search sections, actions, or run demo..." aria-label="Search commands" />
+        <span class="kbd-hint">Esc</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="app.js?v=20261212"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"875583f72bb34dc5859d8158bb6c66c1","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a689f2277884a685',t:'MTc5NzA0OTMyNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a689f2277884a685',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
