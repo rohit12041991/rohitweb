@@ -2140,7 +2140,7 @@ html[data-palette="sage"].dark {
 
 @media (prefers-reduced-motion: no-preference) {
   .connect-btn {
-    animation: connectBlink 1s ease-in-out 12, connectGlow 2.4s ease-in-out 12s infinite;
+    animation: connectBlink 1.1s ease-in-out infinite;
   }
   .connect-btn:hover, .connect-btn.is-hidden { animation: none; opacity: 1; }
   .connect-btn.is-hidden { opacity: 0; }
@@ -2166,3 +2166,122 @@ html[data-palette="sage"].dark {
   .connect-btn { right: 0.75rem; top: calc(var(--topbar-h) + 8px); padding: 0.5rem 0.9rem; font-size: 0.85rem; }
 }
 @media print { .connect-btn { display: none !important; } }
+
+/* ===== Print / Save as PDF: always a clean, readable light resume (fixes blank PDFs on mobile) ===== */
+@media print {
+  html, html.dark, html[data-palette], html[data-palette].dark {
+    --bg: #ffffff !important; --bg-elevated: #ffffff !important; --surface: #ffffff !important;
+    --surface-subtle: #f7f7f7 !important; --surface-hover: #f7f7f7 !important;
+    --text: #111111 !important; --text-secondary: #333333 !important; --text-muted: #555555 !important;
+    --border: #d1d5db !important; --border-strong: #bbbbbb !important;
+    --accent: #7a5200 !important; --accent-bright: #7a5200 !important;
+    --accent-soft: transparent !important; --accent-border: #d1d5db !important;
+    --btn-bg: #f3f4f6 !important; --btn-text: #111111 !important; --btn-hover: #f3f4f6 !important;
+    --shadow-sm: none !important; --shadow-md: none !important; --shadow-lg: none !important;
+  }
+  /* sections that never scrolled into view must still print */
+  .reveal, .reveal.visible { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-image: none !important;
+  }
+  html, body { background: #ffffff !important; color: #111111 !important; }
+  .connect-btn, .palette-wrap, .scroll-progress, .toast { display: none !important; }
+}
+
+/* ===== Responsive polish: phone / tablet / laptop / desktop ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg, video, canvas, iframe { max-width: 100%; }
+.contact-box > div:first-child { min-width: 0; }
+.contact-value, .terminal-body, .role-bullets li { overflow-wrap: anywhere; }
+
+/* keep content clear of phone notches in landscape */
+.container, .topbar-inner {
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+/* top bar: let the brand shrink instead of pushing the buttons off-screen */
+.brand { min-width: 0; flex-shrink: 1; }
+.brand span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-actions { flex-shrink: 0; }
+
+/* Laptops (up to 1360px): compact the top bar so nothing overflows */
+@media (max-width: 1360px) {
+  .cmd-btn-label, .kbd-hint, #paletteBtn .print-label { display: none; }
+  .nav-link { padding-left: 0.6rem; padding-right: 0.6rem; }
+}
+
+/* Small laptops & tablets (up to 1100px): menu moves into the slide-down drawer */
+@media (max-width: 1100px) {
+  .desktop-nav, .kbd-hint { display: none; }
+  .mobile-menu-btn { display: inline-flex; }
+  .print-label { display: inline; }
+}
+
+/* Tablets (641px - 920px): use the width instead of one long column */
+@media (min-width: 641px) and (max-width: 920px) {
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arch-pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .terminal-body { height: 300px; }
+}
+
+/* Phones and tablets: leave room under the top bar for the floating "Connect me" button */
+@media (max-width: 920px) {
+  .hero { padding-top: 4rem; }
+}
+
+/* Phones (up to 640px) */
+@media (max-width: 640px) {
+  .container, .topbar-inner {
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+  #cmdOpenBtn { display: none; }               /* Ctrl+K palette is a keyboard feature */
+  .print-label { display: none; }
+  .nav-actions { gap: 0.35rem; }
+  .icon-btn { padding: 0 0.6rem; }
+  .contact-box { flex-wrap: wrap; }
+  .contact-box .contact-action-btn { margin-left: auto; }
+  .composer-card { padding: 1.1rem; }
+  .pillar-row { gap: 0.75rem; }
+}
+
+/* Very small phones (up to 380px) */
+@media (max-width: 380px) {
+  .hero-stats { grid-template-columns: 1fr; }
+  .brand { font-size: 0.86rem; }
+  .cta-row .btn-primary, .cta-row .btn-secondary { width: 100%; }
+}
+
+/* Touch screens: comfortable tap targets, and no auto-zoom when typing on iPhone */
+@media (pointer: coarse) {
+  .btn-primary, .btn-secondary, .contact-action-btn, .playbook-tab, .phase-btn { min-height: 44px; }
+  .icon-btn { min-height: 40px; min-width: 40px; }
+  .cmd-chip, .focus-chip { min-height: 38px; }
+  input, select, textarea { font-size: 16px !important; }
+}
+
+/* Phones turned sideways: use the short height sensibly */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero { padding-top: 3.5rem; padding-bottom: 1.5rem; }
+  .terminal-body { height: 170px; }
+  .mobile-dock { display: none !important; }
+}
+
+/* Large desktops */
+@media (min-width: 1440px) { :root { --max-w: 1240px; } }
+@media (min-width: 1800px) { :root { --max-w: 1340px; } html { font-size: 17px; } }
+@media (min-width: 2400px) { :root { --max-w: 1500px; } html { font-size: 19px; } }
+
+/* Phone dock has 6 items (Home, Stack, Career, Playbook, Projects, Contact) */
+@media (max-width: 640px) {
+  .mobile-dock { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dock-item { font-size: 0.64rem; padding-left: 0.1rem; padding-right: 0.1rem; min-width: 0; }
+  .dock-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
