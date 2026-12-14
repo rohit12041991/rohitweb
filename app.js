@@ -342,9 +342,18 @@
     }
 
     if (lower === "experience") {
+      const roles = [
+        { company: "Rupeeseed Technologies Ventures Pvt. Ltd.", title: "Team Lead, Technical Ops", meta: "(Sep 2022 – Present · Nashik)", note: "Production monitoring, Linux admin (LVM, patching), incident RCA, releases &amp; BOD/EOD ops for trading systems." },
+        { company: "Armia Systems Pvt. Ltd.", title: "Senior System Engineer", note: "Server-side support via email &amp; remote, dedicated-server business clients, bug coordination with developers." },
+        { company: "Quick Heal Technologies Ltd.", title: "Technical Support Engineer", note: "Voice, email, chat &amp; remote support; antivirus and malware-prevention guidance." },
+        { company: "Sarps Technologies Pvt. Ltd.", title: "Technical Support Engineer – Linux", note: "Linux hosting support: Plesk, cPanel, WHM, website, email &amp; WordPress issues." },
+        { company: "TechnoKraft Training &amp; Solutions Pvt. Ltd.", title: "Technical Support Engineer – Linux", note: "Shared-hosting &amp; VPS troubleshooting; calls, chat, email &amp; remote support." },
+      ];
       appendTermLine('<span class="term-info">Career History:</span>');
-      appendTermLine('  1. <span class="term-ok">Rupeeseed Technologies Ventures Pvt. Ltd.</span> · Team Lead, Technical Ops');
-      appendTermLine('     (Sep 2022 – Present · Nashik) Production monitoring, Linux admin, incident RCA, releases.');
+      roles.forEach((r, i) => {
+        appendTermLine(`  ${i + 1}. <span class="term-ok">${r.company}</span> · ${r.title}`);
+        appendTermLine(`     ${r.meta ? r.meta + " " : ""}${r.note}`);
+      });
       return;
     }
 
@@ -357,7 +366,6 @@
     if (lower === "contact") {
       appendTermLine(`Email:    <span class="term-ok">${EMAIL}</span>`);
       appendTermLine('Phone:    <span class="term-ok">+91 9518937921 / +91 9763280991</span>');
-      appendTermLine('LinkedIn: <span class="term-info">linkedin.com/in/rohit-wadgaonkar</span>');
       appendTermLine('LinkedIn: <span class="term-info">linkedin.com/in/rohit-wadgaonkar-b54517a9</span>');
       appendTermLine('Location: Indira Nagar, Nashik 422009, Maharashtra, India');
       return;
@@ -750,8 +758,7 @@
     { label: "Copy Phone (+91 9518937921)", hint: "Clipboard", run: () => copyText("+91 9518937921 / +91 9763280991", "Phone numbers copied") },
     { label: "Toggle Light / Dark Theme", hint: "Theme", run: () => { const next = root.classList.contains("dark") ? "light" : "dark"; applyTheme(next); showToast(`Switched to ${next} theme`); } },
     { label: "Print / Save Resume PDF", hint: "Print", run: () => window.print() },
-    { label: "Open LinkedIn Profile", hint: "External", run: () => window.open("https://www.linkedin.com/in/rohit-wadgaonkar", "_blank", "noopener,noreferrer") },
-    { label: "Open LinkedIn Profile 2", hint: "External", run: () => window.open("https://www.linkedin.com/in/rohit-wadgaonkar-b54517a9", "_blank", "noopener,noreferrer") },
+    { label: "Open LinkedIn Profile", hint: "External", run: () => window.open("https://www.linkedin.com/in/rohit-wadgaonkar-b54517a9", "_blank", "noopener,noreferrer") },
   ];
 
   let selectedCmdIdx = 0;
