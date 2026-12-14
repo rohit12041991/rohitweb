@@ -4,6 +4,14 @@
   const root = document.documentElement;
   const toastEl = document.getElementById("toast");
 
+  // Email is assembled at runtime so Cloudflare's email obfuscation can't rewrite it
+  const EMAIL = ["rhtwadgaonkar", "gmail.com"].join("@");
+  document.querySelectorAll(".js-email").forEach((a) => {
+    a.textContent = EMAIL;
+    a.setAttribute("href", `mailto:${EMAIL}`);
+  });
+  document.querySelectorAll("[data-copy-email]").forEach((b) => b.setAttribute("data-copy", EMAIL));
+
   function showToast(message) {
     if (!toastEl) return;
     toastEl.textContent = message;
@@ -100,17 +108,17 @@
   /* ----------------------------------------
    * 2b. Visitor-selectable colour palettes
    * -------------------------------------- */
-  const PALETTES = { sage: "Grey & Green", slate: "Slate Blue", amber: "Warm Amber", violet: "Soft Violet", ocean: "Ocean Teal" };
+  const PALETTES = { noir: "Black & Yellow", sage: "Grey & Green", slate: "Slate Blue", amber: "Warm Amber", violet: "Soft Violet", ocean: "Ocean Teal" };
   const paletteBtn = document.getElementById("paletteBtn");
   const palettePop = document.getElementById("palettePop");
   const paletteOpts = document.querySelectorAll(".palette-opt");
 
   function applyPalette(key, announce) {
-    if (!PALETTES[key]) key = "sage";
-    if (key === "sage") root.removeAttribute("data-palette");
+    if (!PALETTES[key]) key = "noir";
+    if (key === "noir") root.removeAttribute("data-palette");
     else root.setAttribute("data-palette", key);
     paletteOpts.forEach((b) => b.setAttribute("aria-pressed", b.dataset.palette === key ? "true" : "false"));
-    try { localStorage.setItem("kp_palette", key); } catch (e) {}
+    try { localStorage.setItem("kp_palette_v2", key); } catch (e) {}
     if (announce) showToast(`Palette: ${PALETTES[key]}`);
   }
 
@@ -120,8 +128,8 @@
     paletteBtn.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  let savedPalette = "sage";
-  try { savedPalette = localStorage.getItem("kp_palette") || "sage"; } catch (e) {}
+  let savedPalette = "noir";
+  try { savedPalette = localStorage.getItem("kp_palette_v2") || "noir"; } catch (e) {}
   applyPalette(savedPalette, false);
 
   if (paletteBtn && palettePop) {
@@ -136,6 +144,38 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && palettePop.classList.contains("open")) { setPalettePop(false); paletteBtn.focus(); }
     });
+  }
+
+
+  /* ----------------------------------------
+   * 2c. "Connect me" button -> jumps to the recruiter / role message form
+   * -------------------------------------- */
+  const connectBtn = document.getElementById("connectBtn");
+  const composerCard = document.getElementById("inquiryForm");
+  if (connectBtn) {
+    connectBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = composerCard || document.getElementById("contact");
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (composerCard) {
+        composerCard.classList.remove("composer-flash");
+        void composerCard.offsetWidth; // restart the highlight animation
+        composerCard.classList.add("composer-flash");
+        setTimeout(() => composerCard.classList.remove("composer-flash"), 2300);
+        const nameInput = document.getElementById("inqName");
+        if (nameInput && window.matchMedia("(hover: hover)").matches) {
+          setTimeout(() => nameInput.focus({ preventScroll: true }), 800);
+        }
+      }
+    });
+    // hide the button once the contact area is on screen
+    const contactSection = document.getElementById("contact");
+    if (contactSection && "IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => connectBtn.classList.toggle("is-hidden", en.isIntersecting));
+      }, { threshold: 0.25 }).observe(contactSection);
+    }
   }
 
 
@@ -278,7 +318,7 @@
       appendTermLine('  diagnose     - Run simulated prod health check demo');
       appendTermLine('  experience   - Career timeline');
       appendTermLine('  cert         - Certifications & education summary');
-      appendTermLine('  contact      - Email, phone, and LinkedIn profile');
+      appendTermLine('  contact      - Email, phone, LinkedIn, and address');
       appendTermLine('  theme light  - Switch UI to light mode (or "theme dark")');
       appendTermLine('  clear        - Clear terminal buffer');
       return;
@@ -310,16 +350,16 @@
 
     if (lower === "cert") {
       appendTermLine('<span class="term-ok">[CERTIFIED]</span> cPanel Certified (CPP)');
-      appendTermLine('<span class="term-info">[ACADEMIC]</span>  BCA, Computer Science — Sandip University (2018 – 2021)');
-      appendTermLine('            SSC — St. Patrick Convent High School (2003 – 2016)');
+      appendTermLine('<span class="term-info">[ACADEMIC]</span>  B.E., Electronics &amp; Telecommunication — University of Pune (2013 Batch)');
       return;
     }
 
     if (lower === "contact") {
-      appendTermLine('Email:    <span class="term-ok">porjekrishna007@gmail.com</span>');
-      appendTermLine('Phone:    <span class="term-ok">+91 9764170407</span>');
-      appendTermLine('LinkedIn: <span class="term-info">linkedin.com/in/krishnaporje</span>');
-      appendTermLine('Location: Vadner Dumala, Nashik 422401, Maharashtra, India');
+      appendTermLine(`Email:    <span class="term-ok">${EMAIL}</span>`);
+      appendTermLine('Phone:    <span class="term-ok">+91 9518937921 / +91 9763280991</span>');
+      appendTermLine('LinkedIn: <span class="term-info">linkedin.com/in/rohit-wadgaonkar</span>');
+      appendTermLine('LinkedIn: <span class="term-info">linkedin.com/in/rohit-wadgaonkar-b54517a9</span>');
+      appendTermLine('Location: Indira Nagar, Nashik 422009, Maharashtra, India');
       return;
     }
 
@@ -363,7 +403,13 @@
   document.querySelectorAll(".cmd-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       const cmd = chip.getAttribute("data-cmd");
-      if (cmd) runTerminalCommand(cmd);
+      if (!cmd) return;
+      // Start fresh so only this command's output is visible
+      if (cmd !== "clear" && terminalBody) {
+        clearDiagTimers();
+        terminalBody.innerHTML = "";
+      }
+      runTerminalCommand(cmd);
     });
   });
 
@@ -700,11 +746,12 @@
     { label: "Jump to Credentials & Education", hint: "#credentials", run: () => jumpTo("#credentials") },
     { label: "Jump to Contact & Composer", hint: "#contact", run: () => jumpTo("#contact") },
     { label: "Run Ops Diagnostic Demo in Terminal", hint: "diagnose", run: () => { jumpTo("#top"); runTerminalCommand("diagnose"); } },
-    { label: "Copy Email (porjekrishna007@gmail.com)", hint: "Clipboard", run: () => copyText("porjekrishna007@gmail.com", "Email copied to clipboard") },
-    { label: "Copy Phone (+91 9764170407)", hint: "Clipboard", run: () => copyText("+91 9764170407", "Phone number copied") },
+    { label: `Copy Email (${EMAIL})`, hint: "Clipboard", run: () => copyText(EMAIL, "Email copied to clipboard") },
+    { label: "Copy Phone (+91 9518937921)", hint: "Clipboard", run: () => copyText("+91 9518937921 / +91 9763280991", "Phone numbers copied") },
     { label: "Toggle Light / Dark Theme", hint: "Theme", run: () => { const next = root.classList.contains("dark") ? "light" : "dark"; applyTheme(next); showToast(`Switched to ${next} theme`); } },
     { label: "Print / Save Resume PDF", hint: "Print", run: () => window.print() },
-    { label: "Open LinkedIn Profile", hint: "External", run: () => window.open("https://www.linkedin.com/in/krishnaporje", "_blank", "noopener,noreferrer") },
+    { label: "Open LinkedIn Profile", hint: "External", run: () => window.open("https://www.linkedin.com/in/rohit-wadgaonkar", "_blank", "noopener,noreferrer") },
+    { label: "Open LinkedIn Profile 2", hint: "External", run: () => window.open("https://www.linkedin.com/in/rohit-wadgaonkar-b54517a9", "_blank", "noopener,noreferrer") },
   ];
 
   let selectedCmdIdx = 0;
@@ -849,7 +896,7 @@
     const name = (document.getElementById("inqName")?.value || "").trim() || "Visitor";
     const topic = (document.getElementById("inqTopic")?.value || "").trim() || "Opportunity / Inquiry";
     const message = (document.getElementById("inqMessage")?.value || "").trim();
-    const subject = `[krishnaporje.com] ${topic} — from ${name}`;
+    const subject = `[rohitw.publicvm.com] ${topic} — from ${name}`;
     const body = `Hi Rohit,\n\n${message || "I would like to connect regarding your Capital Markets Production Engineering experience."}\n\nBest regards,\n${name}`;
     return { subject, body, message };
   }
@@ -863,7 +910,7 @@
         document.getElementById("inqMessage")?.focus();
         return;
       }
-      const mailtoUrl = `mailto:porjekrishna007@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailtoUrl = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailtoUrl;
       showToast("Opening email client...");
     });
@@ -872,7 +919,7 @@
   if (copyInquiryBtn) {
     copyInquiryBtn.addEventListener("click", () => {
       const { subject, body } = buildInquiryPayload();
-      copyText(`To: porjekrishna007@gmail.com\nSubject: ${subject}\n\n${body}`, "Formatted message copied");
+      copyText(`To: ${EMAIL}\nSubject: ${subject}\n\n${body}`, "Formatted message copied");
     });
   }
 
