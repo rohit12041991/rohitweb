@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Rohit Wadgaonkar — Team Lead – Technical Operations | Linux & FinTech</title>
+  <meta name="theme-color" content="#0a0a0a" />
   <meta name="description" content="Rohit Yashwant Wadgaonkar — Technical Operations professional with 10+ years of experience across FinTech, IT, telecom and technical support, specializing in Linux administration, production operations and application support." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,6 +62,7 @@
           <div class="palette-pop" id="palettePop" role="group" aria-label="Colour palettes">
             <p class="palette-pop-title">Colour palette</p>
             <div class="palette-list">
+            <button type="button" class="palette-opt" data-palette="noir" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#0a0a0a"></i><i style="background:#161616"></i><i style="background:#facc15"></i></span><span>Black &amp; Yellow</span><span class="palette-check" aria-hidden="true">✓</span></button>
             <button type="button" class="palette-opt" data-palette="sage" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#2b2e2d"></i><i style="background:#383c3b"></i><i style="background:#a8f0a0"></i></span><span>Grey & Green</span><span class="palette-check" aria-hidden="true">✓</span></button>
             <button type="button" class="palette-opt" data-palette="slate" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#0f172a"></i><i style="background:#1e293b"></i><i style="background:#60a5fa"></i></span><span>Slate Blue</span><span class="palette-check" aria-hidden="true">✓</span></button>
             <button type="button" class="palette-opt" data-palette="amber" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#1c1917"></i><i style="background:#292524"></i><i style="background:#fbbf24"></i></span><span>Warm Amber</span><span class="palette-check" aria-hidden="true">✓</span></button>
@@ -92,6 +94,13 @@
     </div>
   </header>
 
+  <!-- "Connect me": blinks on page open, jumps to the recruiter / role message form -->
+  <a href="#contact" class="connect-btn" id="connectBtn" aria-label="Connect me - jump to the message form for recruiters">
+    <span class="connect-dot" aria-hidden="true"></span>
+    <span>Connect me</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+  </a>
+
   <!-- Mobile Slide-Down Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
     <div class="mobile-drawer-panel">
@@ -107,6 +116,7 @@
       <div class="mobile-drawer-actions">
         <button type="button" class="btn-secondary" id="drawerPrintBtn">Save CV / Print</button>
         <a href="https://www.linkedin.com/in/rohit-wadgaonkar" target="_blank" rel="noopener noreferrer" class="btn-primary" data-close-drawer>LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/rohit-wadgaonkar-b54517a9" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-close-drawer>LinkedIn 2 ↗</a>
       </div>
     </div>
   </div>
@@ -150,7 +160,15 @@
                 </svg>
               </a>
 
-              <button type="button" class="btn-secondary" data-copy="rhtwadgaonkar@gmail.com" data-copy-msg="Email copied to clipboard">
+              <a href="https://www.linkedin.com/in/rohit-wadgaonkar-b54517a9" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <span>LinkedIn Profile 2</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+
+              <button type="button" class="btn-secondary" data-copy-email data-copy-msg="Email copied to clipboard">
                 <span>Copy Email</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -563,9 +581,9 @@ tail -n 50 /var/log/nginx/error.log</pre>
             <div class="contact-box">
               <div>
                 <div class="contact-label">Email</div>
-                <div class="contact-value"><a href="/cdn-cgi/l/email-protection#15657a677f707e677c667d7b74252522557278747c793b767a78"><span class="__cf_email__" data-cfemail="e4948b968e818f968d978c8a85d4d4d3a48389858d88ca878b89">[email&#160;protected]</span></a></div>
+                <div class="contact-value"><a href="#" class="js-email">rhtwadgaonkar [at] gmail [dot] com</a></div>
               </div>
-              <button type="button" class="contact-action-btn" data-copy="rhtwadgaonkar@gmail.com" data-copy-msg="Email copied to clipboard">Copy</button>
+              <button type="button" class="contact-action-btn" data-copy-email data-copy-msg="Email copied to clipboard">Copy</button>
             </div>
 
             <div class="contact-box">
@@ -586,15 +604,23 @@ tail -n 50 /var/log/nginx/error.log</pre>
 
             <div class="contact-box">
               <div>
+                <div class="contact-label">LinkedIn · Profile 2</div>
+                <div class="contact-value"><a href="https://www.linkedin.com/in/rohit-wadgaonkar-b54517a9" target="_blank" rel="noopener noreferrer">linkedin.com/in/rohit-wadgaonkar-b54517a9</a></div>
+              </div>
+              <a href="https://www.linkedin.com/in/rohit-wadgaonkar-b54517a9" target="_blank" rel="noopener noreferrer" class="contact-action-btn" style="display:inline-flex;align-items:center;">Open ↗</a>
+            </div>
+
+            <div class="contact-box">
+              <div>
                 <div class="contact-label">Location</div>
-                <div class="contact-value">India</div>
+                <div class="contact-value">Indira Nagar, Nashik – 422009<br>Maharashtra, India</div>
               </div>
             </div>
           </div>
 
           <form class="composer-card" id="inquiryForm" novalidate>
             <h3 class="composer-title">Quick Message Composer</h3>
-            <p class="composer-sub">Drafts a formatted email directly to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b3c3dcc1d9d6d8c1dac0dbddd2838384f3d4ded2dadf9dd0dcde">[email&#160;protected]</a>.</p>
+            <p class="composer-sub">Drafts a formatted email directly to <a href="#" class="js-email">rhtwadgaonkar [at] gmail [dot] com</a>.</p>
 
             <div class="form-field">
               <label for="inqName">Your Name</label>
