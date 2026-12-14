@@ -758,7 +758,7 @@
     { label: `Copy Email (${EMAIL})`, hint: "Clipboard", run: () => copyText(EMAIL, "Email copied to clipboard") },
     { label: "Copy Phone (+91 9518937921)", hint: "Clipboard", run: () => copyText("+91 9518937921 / +91 9763280991", "Phone numbers copied") },
     { label: "Toggle Light / Dark Theme", hint: "Theme", run: () => { const next = root.classList.contains("dark") ? "light" : "dark"; applyTheme(next); showToast(`Switched to ${next} theme`); } },
-    { label: "Print / Save Resume PDF", hint: "Print", run: () => window.print() },
+    { label: "Print / Save Resume PDF", hint: "Print", run: () => printResume() },
     { label: "Open LinkedIn Profile", hint: "External", run: () => window.open("https://www.linkedin.com/in/rohit-wadgaonkar-b54517a9", "_blank", "noopener,noreferrer") },
   ];
 
@@ -876,16 +876,29 @@
   /* ----------------------------------------
    * 12. Print, Copy Buttons & Inquiry Composer
    * -------------------------------------- */
+  // Make every section visible before printing, so the PDF is never blank
+  // (sections only fade in once scrolled into view).
+  function preparePrint() {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+  }
+  window.addEventListener("beforeprint", preparePrint);
+
+  function printResume() {
+    preparePrint();
+    // short delay so the layout settles (important on mobile browsers)
+    setTimeout(() => window.print(), 150);
+  }
+
   const printBtn = document.getElementById("printBtn");
   if (printBtn) {
-    printBtn.addEventListener("click", () => window.print());
+    printBtn.addEventListener("click", printResume);
   }
 
   const drawerPrintBtn = document.getElementById("drawerPrintBtn");
   if (drawerPrintBtn) {
     drawerPrintBtn.addEventListener("click", () => {
       setDrawerOpen(false);
-      window.print();
+      printResume();
     });
   }
 
