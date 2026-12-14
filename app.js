@@ -327,7 +327,8 @@
     if (lower === "whoami") {
       appendTermLine('<span class="term-ok">Rohit Wadgaonkar</span> — Team Lead, Technical Operations | Capital Markets');
       appendTermLine('Base: Thane / Nashik, Maharashtra, India');
-      appendTermLine('Focus: High-availability Linux production operations, trading stability, RCA & release lifecycle.');
+      appendTermLine('Core:  <span class="term-ok">Linux Operations</span> | <span class="term-ok">Cloud Operations</span> | <span class="term-ok">Linux Networking</span>');
+      appendTermLine('Focus: High-availability Linux production operations, trading stability, RCA &amp; release lifecycle.');
       return;
     }
 
