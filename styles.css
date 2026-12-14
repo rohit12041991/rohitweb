@@ -1,32 +1,33 @@
 :root {
-  --bg: #4a4f4c;
-  --bg-elevated: #545a56;
-  --surface: #4f5551;
-  --surface-subtle: #585f5a;
-  --surface-hover: #626a65;
-  --text: #d6fbd2;
-  --text-secondary: #bfeab9;
-  --text-muted: #9cc796;
-  --border: #66706a;
-  --border-strong: #7b867f;
-  --accent: #a8f0a0;
-  --accent-bright: #c4f7bd;
-  --accent-soft: rgba(168, 240, 160, 0.13);
-  --accent-border: rgba(168, 240, 160, 0.40);
+  /* Default palette: Black & Yellow (light variant) */
+  --bg: #fffdf5;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #fff8dc;
+  --surface-hover: #fff1b8;
+  --text: #17140a;
+  --text-secondary: #3d3720;
+  --text-muted: #6b6340;
+  --border: #eadfae;
+  --border-strong: #d9c670;
+  --accent: #a16207;
+  --accent-bright: #ca8a04;
+  --accent-soft: rgba(202, 138, 4, 0.13);
+  --accent-border: rgba(161, 98, 7, 0.40);
   --amber: #e5bd7a;
   --amber-soft: rgba(229, 189, 122, 0.12);
-  --btn-bg: #b6f2ae;
-  --btn-text: #1f2622;
-  --btn-hover: #9fe596;
-  --terminal-bg: #2a2e2c;
-  --terminal-surface: #343936;
-  --terminal-border: #4a514d;
-  --terminal-text: #d6fbd2;
-  --terminal-muted: #9cc796;
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.18);
-  --shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.30);
-  --shadow-lg: 0 24px 54px -18px rgba(0, 0, 0, 0.42);
-  --term-accent: #a8f0a0;
+  --btn-bg: #facc15;
+  --btn-text: #111111;
+  --btn-hover: #eab308;
+  --terminal-bg: #0d0d0d;
+  --terminal-surface: #181818;
+  --terminal-border: #2e2a14;
+  --terminal-text: #f5f0d0;
+  --terminal-muted: #a39a6a;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.10);
+  --shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.20);
+  --shadow-lg: 0 24px 54px -18px rgba(0, 0, 0, 0.30);
+  --term-accent: #facc15;
   --radius: 14px;
   --radius-sm: 10px;
   --max-w: 1100px;
@@ -35,34 +36,34 @@
 }
 
 html.dark {
-  --bg: #2b2e2d;
-  --bg-elevated: #333736;
-  --surface: #383c3b;
-  --surface-subtle: #414645;
-  --surface-hover: #4b514f;
-  --text: #cdf8c8;
-  --text-secondary: #b0e5aa;
-  --text-muted: #89b584;
-  --border: #4a504e;
-  --border-strong: #5f6764;
-  --accent: #a8f0a0;
-  --accent-bright: #c4f7bd;
-  --accent-soft: rgba(168, 240, 160, 0.13);
-  --accent-border: rgba(168, 240, 160, 0.38);
+  /* Default palette: Black & Yellow */
+  --bg: #0a0a0a;
+  --bg-elevated: #121212;
+  --surface: #161616;
+  --surface-subtle: #1e1e1e;
+  --surface-hover: #282618;
+  --text: #f5f1dc;
+  --text-secondary: #d9d2ae;
+  --text-muted: #a39b73;
+  --border: #2b2a22;
+  --border-strong: #46422a;
+  --accent: #facc15;
+  --accent-bright: #fde047;
+  --accent-soft: rgba(250, 204, 21, 0.13);
+  --accent-border: rgba(250, 204, 21, 0.40);
   --amber: #e5bd7a;
   --amber-soft: rgba(229, 189, 122, 0.12);
-  --btn-bg: #b6f2ae;
-  --btn-text: #1f2622;
-  --btn-hover: #9fe596;
-  --terminal-bg: #1f2221;
-  --terminal-surface: #2a2e2d;
-  --terminal-border: #3d4442;
-  --terminal-text: #cdf8c8;
-  --terminal-muted: #89b584;
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.20);
-  --shadow-md: 0 14px 34px -12px rgba(0, 0, 0, 0.36);
-  --shadow-lg: 0 28px 60px -18px rgba(0, 0, 0, 0.52);
-
+  --btn-bg: #facc15;
+  --btn-text: #0a0a0a;
+  --btn-hover: #fde047;
+  --terminal-bg: #050505;
+  --terminal-surface: #111111;
+  --terminal-border: #2e2b17;
+  --terminal-text: #f5f1dc;
+  --terminal-muted: #a39b73;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 28px 60px -18px rgba(0, 0, 0, 0.70);
 }
 
 
@@ -167,7 +168,7 @@ html[data-palette="ocean"].dark {
   --terminal-bg: #071619; --terminal-surface: #0e272e; --terminal-border: #1b424c;
   --terminal-text: #e0f7f5; --terminal-muted: #9ec3c3; --term-accent: #2dd4bf;
 }
-html.dark { --term-accent: #a8f0a0; }
+html.dark { --term-accent: #facc15; }
 
 /* Palette picker */
 .palette-wrap { position: relative; }
@@ -1944,7 +1945,7 @@ footer {
 }
 
 .topbar {
-  box-shadow: 0 4px 18px rgba(25, 55, 34, 0.035);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
 }
 
 .hero {
@@ -1994,3 +1995,174 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== Grey & Green kept as an optional palette (default is now Black & Yellow) ===== */
+html[data-palette="sage"] {
+  --bg: #4a4f4c;
+  --bg-elevated: #545a56;
+  --surface: #4f5551;
+  --surface-subtle: #585f5a;
+  --surface-hover: #626a65;
+  --text: #d6fbd2;
+  --text-secondary: #bfeab9;
+  --text-muted: #9cc796;
+  --border: #66706a;
+  --border-strong: #7b867f;
+  --accent: #a8f0a0;
+  --accent-bright: #c4f7bd;
+  --accent-soft: rgba(168, 240, 160, 0.13);
+  --accent-border: rgba(168, 240, 160, 0.40);
+  --amber: #e5bd7a;
+  --amber-soft: rgba(229, 189, 122, 0.12);
+  --btn-bg: #b6f2ae;
+  --btn-text: #1f2622;
+  --btn-hover: #9fe596;
+  --terminal-bg: #2a2e2c;
+  --terminal-surface: #343936;
+  --terminal-border: #4a514d;
+  --terminal-text: #d6fbd2;
+  --terminal-muted: #9cc796;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 24px 54px -18px rgba(0, 0, 0, 0.42);
+  --term-accent: #a8f0a0;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --max-w: 1100px;
+  --topbar-h: 66px;
+  --mobile-dock-h: 64px;
+}
+
+html[data-palette="sage"].dark {
+  --bg: #2b2e2d;
+  --bg-elevated: #333736;
+  --surface: #383c3b;
+  --surface-subtle: #414645;
+  --surface-hover: #4b514f;
+  --text: #cdf8c8;
+  --text-secondary: #b0e5aa;
+  --text-muted: #89b584;
+  --border: #4a504e;
+  --border-strong: #5f6764;
+  --accent: #a8f0a0;
+  --accent-bright: #c4f7bd;
+  --accent-soft: rgba(168, 240, 160, 0.13);
+  --accent-border: rgba(168, 240, 160, 0.38);
+  --amber: #e5bd7a;
+  --amber-soft: rgba(229, 189, 122, 0.12);
+  --btn-bg: #b6f2ae;
+  --btn-text: #1f2622;
+  --btn-hover: #9fe596;
+  --terminal-bg: #1f2221;
+  --terminal-surface: #2a2e2d;
+  --terminal-border: #3d4442;
+  --terminal-text: #cdf8c8;
+  --terminal-muted: #89b584;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.20);
+  --shadow-md: 0 14px 34px -12px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 28px 60px -18px rgba(0, 0, 0, 0.52);
+  --term-accent: #a8f0a0;
+}
+
+/* ===== Hover effects ===== */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .info-card, .contact-box, .role-card, .arch-node, .stat-item, .pillar-row,
+  .credential-card, .composer-card, .playbook-card, .summary-grid > *, .contact-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .info-card:hover, .contact-box:hover, .role-card:hover, .arch-node:hover, .stat-item:hover,
+  .credential-card:hover, .composer-card:hover, .playbook-card:hover, .contact-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-border);
+    box-shadow: 0 16px 36px -16px color-mix(in srgb, var(--accent) 55%, transparent), var(--shadow-md);
+  }
+  .pillar-row:hover { background: var(--accent-soft); transform: translateX(4px); }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  .btn-secondary:hover, .icon-btn:hover, .contact-action-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  .btn-primary:active, .btn-secondary:active, .icon-btn:active, .contact-action-btn:active { transform: translateY(0) scale(0.98); }
+
+  .mini-tag { transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+  .mini-tag:hover { transform: translateY(-2px); background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+  .cmd-chip:hover, .focus-chip:hover, .playbook-tab:hover { transform: translateY(-2px); }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ""; position: absolute; left: 50%; bottom: 4px; height: 2px; width: 0;
+    background: var(--accent); border-radius: 2px; transform: translateX(-50%);
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after { width: 55%; }
+
+  .brand .brand-mark { transition: transform 0.3s ease; }
+  .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); }
+  .mobile-drawer-link { transition: transform 0.2s ease, background-color 0.2s ease; }
+  .mobile-drawer-link:hover { transform: translateX(4px); }
+  .contact-value a { transition: color 0.2s ease; }
+}
+
+/* ===== "Connect me" button (blinks on page open, jumps to the recruiter message form) ===== */
+.connect-btn {
+  position: fixed;
+  top: calc(var(--topbar-h) + 12px);
+  right: 1.25rem;
+  z-index: 36;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: transform 0.2s ease, opacity 0.3s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.connect-btn:hover { background: var(--btn-hover); transform: translateY(-2px) scale(1.05); }
+.connect-btn svg { flex: none; }
+.connect-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.connect-btn.is-hidden { opacity: 0; pointer-events: none; transform: translateY(-8px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .connect-btn {
+    animation: connectBlink 1s ease-in-out 12, connectGlow 2.4s ease-in-out 12s infinite;
+  }
+  .connect-btn:hover, .connect-btn.is-hidden { animation: none; opacity: 1; }
+  .connect-btn.is-hidden { opacity: 0; }
+}
+@keyframes connectBlink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 65%, transparent); }
+  50%      { opacity: 0.25; box-shadow: 0 0 0 14px transparent; }
+}
+@keyframes connectGlow {
+  0%, 100% { box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--accent) 60%, transparent); }
+  50%      { box-shadow: 0 8px 30px -4px color-mix(in srgb, var(--accent) 95%, transparent); }
+}
+
+/* highlight the message form after "Connect me" is clicked */
+.composer-flash { animation: composerFlash 2.2s ease-out 1; }
+@keyframes composerFlash {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 80%, transparent); border-color: var(--accent); }
+  60%  { box-shadow: 0 0 0 14px transparent; border-color: var(--accent); }
+  100% { box-shadow: none; }
+}
+
+@media (max-width: 640px) {
+  .connect-btn { right: 0.75rem; top: calc(var(--topbar-h) + 8px); padding: 0.5rem 0.9rem; font-size: 0.85rem; }
+}
+@media print { .connect-btn { display: none !important; } }
