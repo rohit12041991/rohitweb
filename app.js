@@ -917,7 +917,7 @@
     const name = (document.getElementById("inqName")?.value || "").trim() || "Visitor";
     const topic = (document.getElementById("inqTopic")?.value || "").trim() || "Opportunity / Inquiry";
     const message = (document.getElementById("inqMessage")?.value || "").trim();
-    const subject = `[rohitw.publicvm.com] ${topic} — from ${name}`;
+    const subject = `[rohitw.in] ${topic} — from ${name}`;
     const body = `Hi Rohit,\n\n${message || "I would like to connect regarding your Capital Markets Production Engineering experience."}\n\nBest regards,\n${name}`;
     return { subject, body, message };
   }
